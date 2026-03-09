@@ -1,0 +1,289 @@
+modules = ["python-3.11"]
+[agent]
+expertMode = true
+integrations = ["python_openai:1.0.0"]
+
+[nix]
+channel = "stable-25_05"
+packages = ["cairo", "ffmpeg-full", "freetype", "ghostscript", "glibcLocales", "gobject-introspection", "gtk3", "pkg-config", "qhull", "ta-lib", "tcl", "tk", "u-root-cmds", "docker_28"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Enhanced Signal Bot"
+mode = "sequential"
+author = 46518829
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python SignalMaestro/enhanced_signal_bot.py"
+
+[[workflows.workflow]]
+name = "Perfect Signal Bot"
+mode = "sequential"
+author = 46537226
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python SignalMaestro/perfect_signal_bot.py"
+
+[[workflows.workflow]]
+name = "Perfect Scalping Bot"
+mode = "sequential"
+author = 46555627
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python SignalMaestro/perfect_scalping_bot.py"
+
+[[workflows.workflow]]
+name = "Perfect Scalping Bot Auto-Restart"
+mode = "sequential"
+author = 46555627
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python SignalMaestro/process_manager.py start"
+
+[[workflows.workflow]]
+name = "Bot Process Manager"
+mode = "sequential"
+author = 46600198
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python SignalMaestro/process_manager.py status"
+
+[[workflows.workflow]]
+name = "Perfect Scalping Bot Fixed"
+mode = "sequential"
+author = 34160275
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python SignalMaestro/perfect_scalping_bot.py"
+
+[[workflows.workflow]]
+name = "Perfect Scalping Daemon"
+mode = "sequential"
+author = 34160275
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python start_daemon.py"
+
+[[workflows.workflow]]
+name = "Ultimate Trading Bot"
+mode = "sequential"
+author = 34160275
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python start_ultimate_bot.py"
+
+[[workflows.workflow]]
+name = "ML-Enhanced Trading Bot"
+mode = "sequential"
+author = 34160275
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python start_ml_enhanced_bot.py"
+
+[[workflows.workflow]]
+name = "Adaptive ML Trading Bot"
+mode = "sequential"
+author = 34160275
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python start_adaptive_ml_bot.py"
+
+[[workflows.workflow]]
+name = "Enhanced Perfect Scalping Bot"
+mode = "sequential"
+author = 46688834
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python start_enhanced_perfect_bot.py"
+
+[[workflows.workflow]]
+name = "Keep-Alive Service"
+mode = "sequential"
+author = 46688834
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python keep_alive.py"
+
+[[workflows.workflow]]
+name = "Setup Uptime Monitoring"
+mode = "sequential"
+author = 46688834
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python setup_uptime_monitoring.py"
+
+[[workflows.workflow]]
+name = "Enhanced Perfect Scalping Bot V2"
+mode = "sequential"
+author = 46695900
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python start_enhanced_bot_v2.py"
+
+[[workflows.workflow]]
+name = "Ultimate Scalping Bot V3"
+mode = "sequential"
+author = 46695900
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python start_ultimate_bot.py"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Trading Bot Console"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Comprehensive FXSUSDT Bot"
+
+[[workflows.workflow]]
+name = "Trading Bot Console"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python dynamic_comprehensive_error_fixer.py && python start_fxsusdt_bot_comprehensive_fixed.py"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "FXSUSDT Ichimoku Bot"
+mode = "sequential"
+author = 47967880
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python start_fxsusdt_bot.py"
+
+[[workflows.workflow]]
+name = "FXSUSDT Ichimoku Bot Enhanced"
+mode = "sequential"
+author = 48069824
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python start_fxsusdt_bot.py"
+
+[[workflows.workflow]]
+name = "Hourly Auto-Optimization"
+mode = "sequential"
+author = 48103457
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python start_hourly_automation.py"
+
+[[workflows.workflow]]
+name = "Fix All Dependencies"
+mode = "sequential"
+author = 48103457
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python fix_all_dependencies.py"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python start_hourly_automation.py"
+
+[[workflows.workflow]]
+name = "Comprehensive Error Fixer"
+mode = "sequential"
+author = 48103457
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python fix_all_dependencies.py"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python SignalMaestro/comprehensive_error_fixer.py"
+
+[[workflows.workflow]]
+name = "FXSUSDT Fixed Bot"
+mode = "sequential"
+author = 48165985
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python start_fxsusdt_bot_fixed.py"
+
+[[workflows.workflow]]
+name = "FXSUSDT Enhanced Fixed"
+mode = "sequential"
+author = 48165985
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python apply_comprehensive_console_fixes.py && python start_fxsusdt_bot_fixed.py"
+
+[[workflows.workflow]]
+name = "FXSUSDT Comprehensive Fixed"
+mode = "parallel"
+author = 48165985
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python dynamic_comprehensive_error_fixer.py && python bot_health_check.py"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python start_fxsusdt_bot_comprehensive_fixed.py"
+
+[[workflows.workflow]]
+name = "Auto-Train ML Bot"
+mode = "sequential"
+author = 46516437
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python start_auto_train_ml_bot.py && python start_ultimate_bot.py"
+
+[[workflows.workflow]]
+name = "Comprehensive FXSUSDT Bot"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python start_comprehensive_fxsusdt_bot.py"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[ports]]
+localPort = 3000
+externalPort = 80
+
+[[ports]]
+localPort = 5000
+externalPort = 5173
+
+[[ports]]
+localPort = 8080
+externalPort = 8080
+
+[deployment]
+run = ["sh", "-c", "python dynamic_comprehensive_error_fixer.py && python bot_health_check.py && python start_fxsusdt_bot_comprehensive_fixed.py"]
